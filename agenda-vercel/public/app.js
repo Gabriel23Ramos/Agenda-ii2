@@ -11,6 +11,11 @@
 
   const COLS = ['alunos', 'eventos', 'pagamentos', 'registros'];
   const LS = 'agenda-de-alunos-v1';
+  // Ícones Phosphor, peso bold (licença MIT)
+  const ICONS = {"calendar":["M208,28H188V24a12,12,0,0,0-24,0v4H92V24a12,12,0,0,0-24,0v4H48A20,20,0,0,0,28,48V208a20,20,0,0,0,20,20H208a20,20,0,0,0,20-20V48A20,20,0,0,0,208,28ZM68,52a12,12,0,0,0,24,0h72a12,12,0,0,0,24,0h16V76H52V52ZM52,204V100H204V204Z"],"book":["M108,108a12,12,0,0,1,12-12h56a12,12,0,0,1,0,24H120A12,12,0,0,1,108,108Zm68,28H120a12,12,0,0,0,0,24h56a12,12,0,0,0,0-24Zm52-88V208a20,20,0,0,1-20,20H48a20,20,0,0,1-20-20V48A20,20,0,0,1,48,28H208A20,20,0,0,1,228,48ZM52,204H68V52H52ZM204,52H92V204H204Z"],"users":["M164.38,181.1a52,52,0,1,0-72.76,0,75.89,75.89,0,0,0-30,28.89,12,12,0,0,0,20.78,12,53,53,0,0,1,91.22,0,12,12,0,1,0,20.78-12A75.89,75.89,0,0,0,164.38,181.1ZM100,144a28,28,0,1,1,28,28A28,28,0,0,1,100,144Zm147.21,9.59a12,12,0,0,1-16.81-2.39c-8.33-11.09-19.85-19.59-29.33-21.64a12,12,0,0,1-1.82-22.91,20,20,0,1,0-24.78-28.3,12,12,0,1,1-21-11.6,44,44,0,1,1,73.28,48.35,92.18,92.18,0,0,1,22.85,21.69A12,12,0,0,1,247.21,153.59Zm-192.28-24c-9.48,2.05-21,10.55-29.33,21.65A12,12,0,0,1,6.41,136.79,92.37,92.37,0,0,1,29.26,115.1a44,44,0,1,1,73.28-48.35,12,12,0,1,1-21,11.6,20,20,0,1,0-24.78,28.3,12,12,0,0,1-1.82,22.91Z"],"wallet":["M196,136a16,16,0,1,1-16-16A16,16,0,0,1,196,136Zm40-36v80a32,32,0,0,1-32,32H60a32,32,0,0,1-32-32V60.92A32,32,0,0,1,60,28H192a12,12,0,0,1,0,24H60a8,8,0,0,0-8,8.26v.08A8.32,8.32,0,0,0,60.48,68H204A32,32,0,0,1,236,100Zm-24,0a8,8,0,0,0-8-8H60.48A33.72,33.72,0,0,1,52,90.92V180a8,8,0,0,0,8,8H204a8,8,0,0,0,8-8Z"],"left":["M168.49,199.51a12,12,0,0,1-17,17l-80-80a12,12,0,0,1,0-17l80-80a12,12,0,0,1,17,17L97,128Z"],"right":["M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"],"close":["M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"],"sun":["M116,36V20a12,12,0,0,1,24,0V36a12,12,0,0,1-24,0Zm80,92a68,68,0,1,1-68-68A68.07,68.07,0,0,1,196,128Zm-24,0a44,44,0,1,0-44,44A44.05,44.05,0,0,0,172,128ZM51.51,68.49a12,12,0,1,0,17-17l-12-12a12,12,0,0,0-17,17Zm0,119-12,12a12,12,0,0,0,17,17l12-12a12,12,0,1,0-17-17ZM196,72a12,12,0,0,0,8.49-3.51l12-12a12,12,0,0,0-17-17l-12,12A12,12,0,0,0,196,72Zm8.49,115.51a12,12,0,0,0-17,17l12,12a12,12,0,0,0,17-17ZM48,128a12,12,0,0,0-12-12H20a12,12,0,0,0,0,24H36A12,12,0,0,0,48,128Zm80,80a12,12,0,0,0-12,12v16a12,12,0,0,0,24,0V220A12,12,0,0,0,128,208Zm108-92H220a12,12,0,0,0,0,24h16a12,12,0,0,0,0-24Z"],"moon":["M236.37,139.4a12,12,0,0,0-12-3A84.07,84.07,0,0,1,119.6,31.59a12,12,0,0,0-15-15A108.86,108.86,0,0,0,49.69,55.07,108,108,0,0,0,136,228a107.09,107.09,0,0,0,64.93-21.69,108.86,108.86,0,0,0,38.44-54.94A12,12,0,0,0,236.37,139.4Zm-49.88,47.74A84,84,0,0,1,68.86,69.51,84.93,84.93,0,0,1,92.27,48.29Q92,52.13,92,56A108.12,108.12,0,0,0,200,164q3.87,0,7.71-.27A84.79,84.79,0,0,1,186.49,187.14Z"],"check":["M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"],"plus":["M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"]};
+  const Ic = (name, size) => React.createElement('svg', { className: 'ic', viewBox: '0 0 256 256', width: size || 18, height: size || 18, fill: 'currentColor', 'aria-hidden': true, focusable: 'false' },
+    ICONS[name].map((d, k) => React.createElement('path', { key: k, d })));
+
   const DIAS = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
   const DIAS_CURTO = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
   const LETRAS = ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'];
@@ -364,7 +369,7 @@
               onDragEnd: () => { dragRef.current = null; setHint(null); }
             },
               div({ className: 'blk-name' }, l.aluno.nome),
-              div({ className: 'blk-time' }, l.hora + '–' + hm(it.e), p.regs && p.regs[regId(l, d)] && p.regs[regId(l, d)].status !== 'dispensada' ? span({ className: 'ok', title: 'Aula registrada' }, ' ✓') : null),
+              div({ className: 'blk-time' }, l.hora + '–' + hm(it.e), p.regs && p.regs[regId(l, d)] && p.regs[regId(l, d)].status !== 'dispensada' ? span({ className: 'ok', title: 'Aula registrada' }, Ic('check', 11)) : null),
               height >= 46 ? tagEl(l) : null);
           }),
           isToday && nowMin >= minM && nowMin <= maxM ? div({ className: 'now', style: { top: (nowMin - minM) / 60 * ROW } }) : null);
@@ -388,7 +393,7 @@
           div({ className: 't' }, l.hora),
           div({ style: { minWidth: 0 } }, div({ className: 'n' }, l.aluno.nome), div({ className: 'm' }, l.dur + ' min' + (l.aluno.modalidade ? ' · ' + l.aluno.modalidade : '') + (l.aluno.nivel ? ' · ' + l.aluno.nivel : ''))),
           tagEl(l)))),
-      button({ className: 'btn', onClick: () => p.onSlot(d, '14:00') }, '+ Marcar aula neste dia'));
+      button({ className: 'btn', onClick: () => p.onSlot(d, '14:00') }, Ic('plus', 14), 'Marcar aula neste dia'));
   }
 
   function MonthGrid(p) {
@@ -407,11 +412,11 @@
     const monthTotal = cells.filter((d) => d.getMonth() === ref.mes).reduce((t, d) => t + lessons(d).filter((l) => !l.cancelada).length, 0);
     return div({ style: { display: 'flex', flexDirection: 'column', gap: '14px' } },
       div({ className: 'toolbar' },
-        button({ className: 'icon-btn', onClick: () => shift(-1), 'aria-label': 'Mês anterior' }, '‹'),
-        button({ className: 'icon-btn', onClick: () => shift(1), 'aria-label': 'Próximo mês' }, '›'),
+        button({ className: 'icon-btn', onClick: () => shift(-1), 'aria-label': 'Mês anterior' }, Ic('left')),
+        button({ className: 'icon-btn', onClick: () => shift(1), 'aria-label': 'Próximo mês' }, Ic('right')),
         button({ className: 'btn', onClick: () => { setRef({ ano: now.getFullYear(), mes: now.getMonth() }); setSel(todayStr); } }, 'Hoje'),
         div({ className: 'grow' }, div({ className: 'range' }, cap(MESES[ref.mes]) + ' de ' + ref.ano), span({ className: 'muted tnum' }, monthTotal + (monthTotal === 1 ? ' aula' : ' aulas') + ' no mês')),
-        button({ className: 'btn primary', onClick: () => p.onSlot(selDate, '14:00') }, '+ Marcar aula')),
+        button({ className: 'btn primary', onClick: () => p.onSlot(selDate, '14:00') }, Ic('plus', 14), 'Marcar aula')),
       div({ className: 'mg' },
         ORDEM.map((d) => div({ key: 'h' + d, className: 'mg-h' }, DIAS_CURTO[d])),
         cells.map((d) => {
@@ -454,11 +459,11 @@
     const shift = (n) => setBase(new Date(start.getFullYear(), start.getMonth(), start.getDate() + n * 7));
     return div({ style: { display: 'flex', flexDirection: 'column', gap: '14px' } },
       div({ className: 'toolbar' },
-        button({ className: 'icon-btn', onClick: () => shift(-1), 'aria-label': 'Semana anterior' }, '‹'),
-        button({ className: 'icon-btn', onClick: () => shift(1), 'aria-label': 'Próxima semana' }, '›'),
+        button({ className: 'icon-btn', onClick: () => shift(-1), 'aria-label': 'Semana anterior' }, Ic('left')),
+        button({ className: 'icon-btn', onClick: () => shift(1), 'aria-label': 'Próxima semana' }, Ic('right')),
         button({ className: 'btn', onClick: () => setBase(new Date()) }, 'Hoje'),
         div({ className: 'grow' }, div({ className: 'range' }, rangeTxt + ' de ' + end.getFullYear()), span({ className: 'muted tnum' }, total + (total === 1 ? ' aula' : ' aulas') + ' nesta semana')),
-        button({ className: 'btn primary', onClick: () => p.onSlot(null, null) }, '+ Marcar aula')),
+        button({ className: 'btn primary', onClick: () => p.onSlot(null, null) }, Ic('plus', 14), 'Marcar aula')),
       wide ? h(WeekGrid, { days, cols, now, regs: p.regs, onOpen: p.onOpen, onSlot: p.onSlot, onMove: p.onMove }) : h(DayList, { days, cols, now, onOpen: p.onOpen, onSlot: p.onSlot }),
       wide ? div({ className: 'tip' }, 'Dica: clique em um horário vazio para marcar uma aula e arraste uma aula para outro dia ou horário para remarcar.') : null);
   }
@@ -492,7 +497,7 @@
           [['ativos', 'Ativos'], ['todos', 'Todos']].concat(nInativos ? [['inativos', 'Inativos (' + nInativos + ')']] : []).map((x) => button({ key: x[0], className: 'chip', 'aria-pressed': st === x[0], onClick: () => setSt(x[0]) }, x[1]))),
         div({ className: 'grow' }),
         select({ className: 'ctl', style: { width: 'auto' }, 'aria-label': 'Ordenar alunos', value: ord, onChange: (e) => setOrd(e.target.value) }, option({ value: 'nome' }, 'Ordem alfabética'), option({ value: 'proxima' }, 'Próxima aula'), option({ value: 'nivel' }, 'Nível')),
-        button({ className: 'btn primary', onClick: p.onNew }, '+ Novo aluno')),
+        button({ className: 'btn primary', onClick: p.onNew }, Ic('plus', 14), 'Novo aluno')),
       niveisUsados.length > 1 ? div({ className: 'chips' },
         button({ className: 'chip', 'aria-pressed': nv === '', onClick: () => setNv('') }, 'Todos os níveis'),
         niveisUsados.map((n) => button({ key: n[0], className: 'chip', 'aria-pressed': nv === n[0], onClick: () => setNv(n[0]) }, n[0] + ' · ' + n[1]))) : null,
@@ -583,8 +588,8 @@
     const pct = mo.previsto > 0 ? Math.min(100, Math.round(mo.recebido / mo.previsto * 100)) : 0;
     return div({ style: { display: 'flex', flexDirection: 'column', gap: '14px' } },
       div({ className: 'toolbar' },
-        button({ className: 'icon-btn', onClick: () => shift(-1), 'aria-label': 'Mês anterior' }, '‹'),
-        button({ className: 'icon-btn', onClick: () => shift(1), 'aria-label': 'Próximo mês' }, '›'),
+        button({ className: 'icon-btn', onClick: () => shift(-1), 'aria-label': 'Mês anterior' }, Ic('left')),
+        button({ className: 'icon-btn', onClick: () => shift(1), 'aria-label': 'Próximo mês' }, Ic('right')),
         button({ className: 'btn', onClick: () => setRef({ ano: now.getFullYear(), mes: now.getMonth() }) }, 'Este mês'),
         div({ className: 'range' }, cap(MESES[ref.mes]) + ' de ' + ref.ano)),
       div({ className: 'tiles' },
@@ -610,7 +615,7 @@
               div({ className: 'note' }, cobr + (r.a.vencimento ? ' · vence dia ' + r.a.vencimento : '') + (r.a.forma ? ' · ' + r.a.forma : '')))),
             div({ className: 'det' }, det, r.atrasado ? span({ className: 'tag bad', style: { marginLeft: '8px' } }, 'Atrasado') : null),
             div({ className: 'tot tnum' }, money.format(r.st.total)),
-            button({ className: 'paybtn' + (r.pago ? ' on' : ''), 'aria-pressed': r.pago, onClick: () => p.onTogglePago(r) }, span({ className: 'dot' }, '✓'), r.pago ? 'Pago' : 'Marcar pago'));
+            button({ className: 'paybtn' + (r.pago ? ' on' : ''), 'aria-pressed': r.pago, onClick: () => p.onTogglePago(r) }, span({ className: 'dot' }, Ic('check', 12)), r.pago ? 'Pago' : 'Marcar pago'));
         })),
       para({ className: 'note', style: { margin: 0 } }, 'Aulas canceladas não entram na conta, a menos que você marque “cobrar aulas canceladas” no cadastro do aluno. Reposições e extras entram no mês em que acontecem.'));
   }
@@ -622,7 +627,7 @@
     const isLink = /^https?:\/\//i.test(a.local || '');
     const copiar = () => { try { navigator.clipboard.writeText(a.local).then(() => p.notify('Link copiado'), () => p.notify('Não consegui copiar. Selecione o texto e copie.')); } catch (e) { p.notify('Não consegui copiar. Selecione o texto e copie.'); } };
     return h(Overlay, { onClose: p.onClose, label: 'Aula de ' + a.nome },
-      div({ className: 'ph' }, h(Avatar, { a, size: 44 }), h2(null, a.nome), button({ className: 'icon-btn', onClick: p.onClose, 'aria-label': 'Fechar' }, '×')),
+      div({ className: 'ph' }, h(Avatar, { a, size: 44 }), h2(null, a.nome), button({ className: 'icon-btn', onClick: p.onClose, 'aria-label': 'Fechar' }, Ic('close'))),
       div({ className: 'pb' },
         div({ className: 'chips' }, (tagEl(l, true) || span({ className: 'tag' }, 'Aula fixa')), a.nivel ? span({ className: 'tag' }, a.nivel) : null),
         (() => {
@@ -677,7 +682,7 @@
     const hoje = new Date(), amanha = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() + 1);
     const titulo = ev ? 'Editar aula' : pre.cancelOrig ? 'Remarcar aula' : 'Marcar aula';
     return h(Overlay, { onClose: p.onClose, label: titulo },
-      div({ className: 'ph' }, h2(null, titulo), button({ className: 'icon-btn', onClick: p.onClose, 'aria-label': 'Fechar' }, '×')),
+      div({ className: 'ph' }, h2(null, titulo), button({ className: 'icon-btn', onClick: p.onClose, 'aria-label': 'Fechar' }, Ic('close'))),
       div({ className: 'pb' },
         div({ className: 'field' }, span({ className: 'lbl' }, 'Tipo de aula'), div({ className: 'chips' }, TIPOS.map((x) => button({ key: x[0], className: 'chip', 'aria-pressed': f.tipo === x[0], onClick: () => set('tipo', x[0]) }, x[1])))),
         exp ? [
@@ -775,8 +780,8 @@
             select({ className: 'ctl', 'aria-label': 'Dia da semana', value: x.dia, onChange: (e) => setAula(k, 'dia', Number(e.target.value)) }, ORDEM.map((d) => option({ key: d, value: d }, DIAS[d]))),
             input({ className: 'ctl', type: 'time', 'aria-label': 'Horário', value: x.hora, onChange: (e) => setAula(k, 'hora', e.target.value) }),
             select({ className: 'ctl', 'aria-label': 'Duração', value: x.dur, onChange: (e) => setAula(k, 'dur', Number(e.target.value)) }, DURACOES.map((d) => option({ key: d, value: d }, d + ' min'))),
-            button({ className: 'icon-btn', onClick: () => setF((o) => Object.assign({}, o, { aulas: o.aulas.filter((_, j) => j !== k) })), 'aria-label': 'Remover horário' }, '×')))),
-          div(null, button({ className: 'btn small', onClick: () => setF((o) => Object.assign({}, o, { aulas: o.aulas.concat([{ dia: 1, hora: '14:00', dur: 60 }]) })) }, '+ Adicionar horário')),
+            button({ className: 'icon-btn', onClick: () => setF((o) => Object.assign({}, o, { aulas: o.aulas.filter((_, j) => j !== k) })), 'aria-label': 'Remover horário' }, Ic('close'))))),
+          div(null, button({ className: 'btn small', onClick: () => setF((o) => Object.assign({}, o, { aulas: o.aulas.concat([{ dia: 1, hora: '14:00', dur: 60 }]) })) }, Ic('plus', 14), 'Adicionar horário')),
           span({ className: 'hint' }, 'Aluno sem horário fixo? Deixe a lista vazia e marque aulas avulsas na agenda.'))
       ];
     } else if (tab === 'cobranca') {
@@ -829,7 +834,7 @@
     return h(Overlay, { onClose: p.onClose, variant: 'drawer', label: a ? 'Ficha de ' + a.nome : 'Novo aluno' },
       div({ className: 'ph' }, h(Avatar, { a: prev, size: 46 }),
         div({ style: { flex: 1, minWidth: 0 } }, h2(null, a ? (f.nome || a.nome) : 'Novo aluno'), div({ className: 'note' }, a ? [f.nivel, f.modalidade, f.formato].filter(Boolean).join(' · ') : 'Preencha os dados em cada aba')),
-        button({ className: 'icon-btn', onClick: p.onClose, 'aria-label': 'Fechar' }, '×')),
+        button({ className: 'icon-btn', onClick: p.onClose, 'aria-label': 'Fechar' }, Ic('close'))),
       div({ className: 'dtabs', role: 'tablist' }, T_.map((x) => button({ key: x[0], className: 'dtab', role: 'tab', 'aria-selected': tab === x[0], onClick: () => setTab(x[0]) }, x[1]))),
       div({ className: 'pb' }, body, erro ? div({ className: 'banner bad', role: 'alert' }, erro) : null),
       div({ className: 'pf' },
@@ -869,7 +874,7 @@
     return h(Overlay, { onClose: p.onClose, label: 'Registrar aula de ' + a.nome },
       div({ className: 'ph' }, h(Avatar, { a, size: 44 }),
         div({ style: { flex: 1, minWidth: 0 } }, h2(null, a.nome), div({ className: 'note tnum' }, cap(longDate(d)) + ', ' + b0.hora + ' às ' + hm(mins(b0.hora) + b0.dur))),
-        button({ className: 'icon-btn', onClick: p.onClose, 'aria-label': 'Fechar' }, '×')),
+        button({ className: 'icon-btn', onClick: p.onClose, 'aria-label': 'Fechar' }, Ic('close'))),
       div({ className: 'pb' },
         prev ? div({ className: 'callout' }, div({ className: 'k' }, 'Você anotou para esta aula (' + shortDate(prev.data) + ')'), div(null, prev.proxima)) : null,
         div({ className: 'field' }, span({ className: 'lbl' }, 'O que aconteceu'), div({ className: 'chips' }, STATUS.map((x) => button({ key: x[0], className: 'chip', 'aria-pressed': f.status === x[0], onClick: () => set('status', x[0]) }, x[1])))),
@@ -979,7 +984,7 @@
     const importar = async () => { if (!r || !r.obj) return; setBusy(true); await p.onImport(r.obj); setBusy(false); p.onClose(); };
     const n = (a) => (a || []).length;
     return h(Overlay, { onClose: p.onClose, label: 'Backup dos dados' },
-      div({ className: 'ph' }, h2(null, 'Backup e transferência'), button({ className: 'icon-btn', onClick: p.onClose, 'aria-label': 'Fechar' }, '×')),
+      div({ className: 'ph' }, h2(null, 'Backup e transferência'), button({ className: 'icon-btn', onClick: p.onClose, 'aria-label': 'Fechar' }, Ic('close'))),
       div({ className: 'pb' },
         div({ className: 'field' }, span({ className: 'sect' }, 'Levar os dados para outro lugar'),
           div({ className: 'note' }, 'Hoje: ' + n(p.data.alunos) + ' alunos, ' + n(p.data.eventos) + ' aulas avulsas e cancelamentos, ' + n(p.data.pagamentos) + ' pagamentos e ' + n(p.data.registros) + ' registros do diário.'),
@@ -1002,7 +1007,7 @@
     const [dark, setDark] = useState(eff);
     useEffect(() => { try { const t = localStorage.getItem('agenda-tema'); if (t === 'dark' || t === 'light') { document.documentElement.setAttribute('data-theme', t); setDark(t === 'dark'); } } catch (e) {} }, []);
     const toggle = () => { const n = dark ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', n); setDark(n === 'dark'); try { localStorage.setItem('agenda-tema', n); } catch (e) {} };
-    return button({ className: 'theme', onClick: toggle, 'aria-label': dark ? 'Usar tema claro' : 'Usar tema escuro', title: dark ? 'Tema claro' : 'Tema escuro' }, dark ? '☀' : '☾');
+    return button({ className: 'theme', onClick: toggle, 'aria-label': dark ? 'Usar tema claro' : 'Usar tema escuro', title: dark ? 'Tema claro' : 'Tema escuro' }, Ic(dark ? 'sun' : 'moon', 20));
   }
 
   function App(props) {
@@ -1119,8 +1124,8 @@
 
     return div({ className: 'app' },
       header({ className: 'bar' },
-        div({ className: 'brand' }, div({ className: 'logo', 'aria-hidden': 'true' }, 'A'), b(null, 'Agenda de Alunos')),
-        div({ className: 'tabs', role: 'tablist', style: { '--i': tabIdx, '--n': TABS.length } }, div({ className: 'tab-ind' }), TABS.map((t) => button({ key: t[0], className: 'tab', role: 'tab', 'aria-selected': tab === t[0], onClick: () => goTab(t[0]) }, t[1]))),
+        div({ className: 'brand' }, h('img', { className: 'brand-logo', src: '/logo.png', width: 350, height: 162, alt: 'Idioma Independente' })),
+        div({ className: 'tabs', role: 'tablist', style: { '--i': tabIdx, '--n': TABS.length } }, div({ className: 'tab-ind' }), TABS.map((t) => button({ key: t[0], className: 'tab', role: 'tab', 'aria-selected': tab === t[0], onClick: () => goTab(t[0]) }, Ic({ semana: 'calendar', diario: 'book', alunos: 'users', recebimentos: 'wallet' }[t[0]], 17), span(null, t[1])))),
         div({ className: 'topbtns' }, button({ className: 'theme calbtn', onClick: () => setConta(true), 'aria-label': 'Minha conta', title: user.email }, span({ className: 'ac-i', 'aria-hidden': 'true' }, initials(user.name)), span({ className: 'ac-n' }, user.name.split(' ')[0])), h(ThemeToggle))),
       store.loaded ? h(Hero, { alunos: data.alunos, eventos: data.eventos, pagamentos: data.pagamentos, now, goTab }) : null,
       store.status === 'error' ? div({ className: 'banner bad', role: 'alert' }, span(null, 'Não consegui falar com o servidor. Suas últimas alterações podem não ter sido salvas.'), button({ className: 'btn small', onClick: store.reload }, 'Tentar de novo')) : null,
@@ -1161,7 +1166,7 @@
     };
     return div({ className: 'auth' },
       div({ className: 'auth-card' },
-        div({ className: 'brand', style: { marginBottom: '6px' } }, div({ className: 'logo', 'aria-hidden': 'true' }, 'A'), b(null, 'Agenda de Alunos')),
+        div({ className: 'brand', style: { marginBottom: '6px' } }, h('img', { className: 'brand-logo', src: '/logo.png', width: 350, height: 162, alt: 'Idioma Independente' })),
         h1({ className: 'auth-h' }, reg ? 'Crie sua conta' : 'Bem-vindo de volta'),
         para({ className: 'note' }, reg ? 'Cada professor tem a sua própria agenda, alunos e recebimentos. Ninguém vê os dados dos outros.' : 'Entre para ver a agenda, os alunos e os recebimentos.'),
         h('form', { onSubmit: submit, className: 'auth-form' },
@@ -1192,7 +1197,7 @@
       catch (x) { setMsg({ ok: false, t: x.message }); setBusy(false); }
     };
     return h(Overlay, { onClose: p.onClose, label: 'Minha conta' },
-      div({ className: 'ph' }, h2(null, 'Minha conta'), button({ className: 'icon-btn', onClick: p.onClose, 'aria-label': 'Fechar' }, '×')),
+      div({ className: 'ph' }, h2(null, 'Minha conta'), button({ className: 'icon-btn', onClick: p.onClose, 'aria-label': 'Fechar' }, Ic('close'))),
       div({ className: 'pb' },
         div({ className: 'field' }, span({ className: 'sect' }, p.user.name), div({ className: 'note' }, p.user.email)),
         h('form', { className: 'field', onSubmit: changePw, style: { gap: '10px' } },
