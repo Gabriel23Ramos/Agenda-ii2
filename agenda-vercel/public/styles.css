@@ -453,3 +453,18 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; text
 .cls-b { background: var(--surface); border: 2px solid var(--ink); color: var(--fg); }
 .cls-act { display: flex; gap: 8px; flex-wrap: wrap; }
 @media (max-width: 640px) { .banner.cls-b { flex-wrap: wrap; } }
+
+/* Menu: colunas iguais e o próprio botão pintado quando selecionado */
+.bar .tab-ind { display: none; }
+.bar .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 6px; border-radius: 16px; }
+.bar .tab { width: 100%; height: 100%; min-height: 46px; margin: 0; white-space: nowrap; border-radius: 11px; }
+.bar .tab:hover { background: var(--surface2); color: var(--fg); }
+.bar .tab[aria-selected="true"] { background: var(--ink); color: var(--ink-fg); }
+@media (min-width: 641px) and (max-width: 1050px) { .bar { flex-wrap: wrap; } .bar .tabs { order: 3; flex: 1 0 100%; } }
+@media (min-width: 1051px) { .bar .tabs { flex: 0 1 640px; } }
+@media (max-width: 640px) {
+  .bar .tabs { border-radius: 22px 22px 0 0; gap: 4px; }
+  .bar .tab { min-height: 58px; }
+  .bar .tab[aria-selected="true"], :root[data-theme="dark"] .bar .tab[aria-selected="true"] { background: var(--ink); color: var(--ink-fg); }
+}
+@media (max-width: 400px) { .bar .tabs { padding-inline: 4px; gap: 2px; } .bar .tab { font-size: 12px; padding-inline: 0; letter-spacing: -0.01em; } }
