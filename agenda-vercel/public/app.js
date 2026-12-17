@@ -469,6 +469,51 @@
   }
 
   /* ---------- Alunos ---------- */
+  const linkOk = (u) => /^https:\/\/\S+$/i.test(String(u || '').trim());
+  const classroomLink = (a, cls) => linkOk(a.classroom) ? h('a', { className: cls, href: a.classroom.trim(), target: '_blank', rel: 'noopener noreferrer', 'aria-label': 'Abrir Classroom de ' + a.nome }, 'Abrir Classroom') : null;
+
+  // lembretes: de 15 min antes até o início/duração (antes) e nas 24 h seguintes ao fim (depois)
+  function classroomDue(alunos, eventos, now) {
+    const out = [];
+    [-1, 0, 1].forEach((k) => {
+      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + k);
+      lessonsOn(d, alunos, eventos).forEach((l) => {
+        const a = l.aluno;
+        if (l.cancelada || a.experimental || !linkOk(a.classroom) || (a.inicio && fmt(d) < a.inicio)) return;
+        const ini = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 0, mins(l.hora)).getTime();
+        const fim = ini + l.dur * 60000, t = now.getTime();
+        const fase = t >= ini - 15 * 60000 && t < fim ? 'antes' : t >= fim && t < fim + 24 * 3600000 ? 'depois' : null;
+        if (!fase) return;
+        const id = fmt(d) + '_' + l.hora + '_' + fase;
+        if (!(a.classroomOk || []).includes(id)) out.push({ a, l, d, fase, id });
+      });
+    });
+    return out;
+  }
+  const dueText = (x) => (x.fase === 'antes' ? 'Antes da aula' : 'Depois da aula') + ' de ' + x.a.nome + ' (' + x.l.hora + '): cadastre as informações no Classroom.';
+
+  function ClassroomReminders(p) {
+    const due = p.due;
+    const can = typeof window.Notification === 'function' && 'serviceWorker' in navigator;
+    const [perm, setPerm] = useState(() => can ? Notification.permission : 'no');
+    const sent = useRef(new Set());
+    useEffect(() => { if (can) navigator.serviceWorker.register('/sw.js').catch(() => {}); }, []);
+    useEffect(() => {
+      if (perm !== 'granted') return;
+      due.forEach((x) => {
+        const tag = x.a.id + x.id;
+        if (sent.current.has(tag)) return;
+        sent.current.add(tag);
+        navigator.serviceWorker.ready.then((r) => r.showNotification('Lembrete do Classroom', { body: dueText(x), tag, icon: '/icon-192.png', data: { url: x.a.classroom.trim() } })).catch(() => {});
+      });
+    }, [due, perm]);
+    if (!due.length && perm !== 'default') return null;
+    return div({ className: 'cls-list' },
+      due.map((x) => div({ key: x.a.id + x.id, className: 'banner cls-b' }, span(null, dueText(x)),
+        div({ className: 'cls-act' }, classroomLink(x.a, 'btn small primary'), button({ className: 'btn small', onClick: () => p.onDone(x) }, 'Já cadastrei')))),
+      perm === 'default' ? button({ className: 'btn small ghost', onClick: () => Notification.requestPermission().then(setPerm) }, 'Ativar avisos de aula neste aparelho') : null);
+  }
+
   function AlunosView(p) {
     const [q, setQ] = useState('');
     const [st, setSt] = useState('ativos');
@@ -506,7 +551,7 @@
         : div({ className: 'cards' }, list.map((a, idx) => {
           const dias = (a.aulas || []).map((x) => Number(x.dia));
           const nx = a.ativo !== false ? nextLessonOf(a, p.eventos, p.now) : null;
-          return button({ key: a.id, className: 'scard', style: { '--c': colorVar(a), '--sinkc': inkVar(a), animationDelay: Math.min(idx, 8) * 30 + 'ms' }, onClick: () => p.onOpen(a.id) },
+          return div({ key: a.id, className: 'swrap' }, button({ className: 'scard', style: { '--c': colorVar(a), '--sinkc': inkVar(a), animationDelay: Math.min(idx, 8) * 30 + 'ms' }, onClick: () => p.onOpen(a.id) },
             div({ className: 'top' }, h(Avatar, { a, size: 46 }),
               div({ style: { minWidth: 0, flex: 1 } }, h3(null, a.nome), div({ className: 'sub' }, [a.modalidade, a.formato].filter(Boolean).join(' · ') || 'Aluno')),
               span({ className: 'tag' }, a.nivel || '—')),
@@ -515,7 +560,7 @@
               div({ className: 'next' }, a.ativo === false ? span({ className: 'tag' }, 'Inativo') : nx ? [span({ key: 'a', className: 'muted' }, 'Próxima aula: '), b({ key: 'b' }, relDay(nx.k, nx.d) + ' às ' + nx.l.hora)] : span({ className: 'muted' }, 'Sem aula marcada')),
               (() => { const nt = lastNote(a.id, p.registros || []); return nt ? div({ className: 'clamp', style: { color: 'var(--accent)' } }, 'Próxima aula: ' + nt.proxima) : null; })(),
               a.material ? div({ className: 'clamp' }, 'Material: ' + a.material) : null,
-              div({ className: 'srow' }, b({ className: 'tnum' }, a.cobranca === 'mensal' ? money.format(num(a.mensalidade)) + ' / mês' : money.format(num(a.valor)) + ' / aula'), a.exemplo ? span({ className: 'tag warn' }, 'Exemplo') : null)));
+              div({ className: 'srow' }, b({ className: 'tnum' }, a.cobranca === 'mensal' ? money.format(num(a.mensalidade)) + ' / mês' : money.format(num(a.valor)) + ' / aula'), a.exemplo ? span({ className: 'tag warn' }, 'Exemplo') : null))), classroomLink(a, 'btn cls'));
         })));
   }
 
@@ -644,6 +689,7 @@
           dt(null, 'Quando'), dd({ className: 'tnum' }, cap(longDate(d)) + ', ' + l.hora + ' às ' + fim + ' (' + l.dur + ' min)'),
           a.modalidade ? [dt({ key: 'm1' }, 'Modalidade'), dd({ key: 'm2' }, [a.modalidade, a.formato].filter(Boolean).join(' · '))] : null,
           a.local ? [dt({ key: 'l1' }, 'Local / link'), dd({ key: 'l2' }, div({ className: 'linkrow' }, code(null, a.local), button({ className: 'btn small', onClick: copiar }, 'Copiar'), isLink ? h('a', { href: a.local, target: '_blank', rel: 'noopener noreferrer', className: 'btn small', style: { textDecoration: 'none', display: 'inline-flex', alignItems: 'center' } }, 'Abrir') : null))] : null,
+          a.experimental ? null : [dt({ key: 'c1' }, 'Classroom'), dd({ key: 'c2' }, classroomLink(a, 'btn small primary') || span({ className: 'muted' }, 'Sem link. Adicione em “Abrir ficha do aluno”.'))],
           a.material ? [dt({ key: 'a1' }, 'Material'), dd({ key: 'a2' }, a.material + (a.unidade ? ' — ' + a.unidade : ''))] : null,
           a.licao ? [dt({ key: 'h1' }, 'Lição de casa'), dd({ key: 'h2' }, a.licao)] : null,
           l.nota ? [dt({ key: 'n1' }, 'Observação'), dd({ key: 'n2' }, l.nota)] : null)),
@@ -711,7 +757,7 @@
   }
 
   /* ---------- Ficha / cadastro do aluno ---------- */
-  const NOVO = () => ({
+  const NOVO = () => ({ classroom: '', classroomOk: [],
     nome: '', cor: null, nascimento: '', ocupacao: '', telefone: '', email: '', responsavel: '', inicio: fmt(new Date()), ativo: true,
     formato: 'Individual', modalidade: 'Presencial', local: '', aulas: [{ dia: 1, hora: '14:00', dur: 60 }],
     cobranca: 'aula', valor: '', mensalidade: '', vencimento: '', forma: 'Pix', cobrarCanceladas: false, obsFinanceira: '',
@@ -742,7 +788,9 @@
     const submit = () => {
       if (!f.nome.trim()) { setTab('dados'); setErro('Informe o nome do aluno.'); return; }
       if (f.aulas.some((x) => !x.hora)) { setTab('aulas'); setErro('Preencha o horário de todas as aulas ou remova a linha.'); return; }
+      if (f.classroom.trim() && !linkOk(f.classroom)) { setTab('dados'); setErro('O link do Classroom precisa começar com https://'); return; }
       const o = Object.assign({}, f, {
+        classroom: f.classroom.trim(),
         nome: f.nome.trim(), cor: corAtual, valor: num(f.valor), mensalidade: num(f.mensalidade),
         vencimento: f.vencimento ? Number(f.vencimento) : 0,
         aulas: f.aulas.map((x) => ({ dia: Number(x.dia), hora: x.hora, dur: Number(x.dur) || 60 }))
@@ -761,6 +809,7 @@
         div({ key: 'c', className: 'field' }, span({ className: 'lbl' }, 'Cor do aluno'), div({ className: 'swatches' }, [0, 1, 2, 3, 4, 5, 6, 7].map((k) => button({ key: k, className: 'sw', style: { background: 'var(--s' + (k + 1) + ')' }, 'aria-pressed': corAtual === k, 'aria-label': 'Cor ' + (k + 1), onClick: () => set('cor', k) }))), span({ className: 'hint' }, 'A cor identifica o aluno na agenda e nos gráficos.')),
         div({ key: 'f', className: 'form2' },
           h(Field, { id: 'f-nome', label: 'Nome *', full: true }, input({ id: 'f-nome', className: 'ctl', value: f.nome, autoFocus: !a, onChange: (e) => set('nome', e.target.value) })),
+          h(Field, { id: 'f-cls', label: 'Link do Classroom do aluno', full: true, hint: 'Abra o aluno no Classroom, copie o endereço do navegador e cole aqui' }, input({ id: 'f-cls', className: 'ctl', type: 'url', inputMode: 'url', placeholder: 'https://…', value: f.classroom, onChange: (e) => set('classroom', e.target.value) })),
           h(Field, { id: 'f-nasc', label: 'Data de nascimento', hint: age != null ? age + ' anos' : '' }, input({ id: 'f-nasc', className: 'ctl', type: 'date', value: f.nascimento, onChange: (e) => set('nascimento', e.target.value) })),
           h(Field, { id: 'f-ocup', label: 'Profissão ou escola' }, input({ id: 'f-ocup', className: 'ctl', value: f.ocupacao, onChange: (e) => set('ocupacao', e.target.value) })),
           h(Field, { id: 'f-tel', label: 'Telefone / WhatsApp' }, input({ id: 'f-tel', className: 'ctl', type: 'tel', value: f.telefone, onChange: (e) => set('telefone', e.target.value) })),
@@ -1127,6 +1176,7 @@
         div({ className: 'brand' }, h('img', { className: 'brand-logo on-light', src: '/logo.png', width: 341, height: 155, alt: 'Idioma Independente' }), h('img', { className: 'brand-logo on-dark', src: '/logo-dark.png', width: 341, height: 155, alt: 'Idioma Independente' })),
         div({ className: 'tabs', role: 'tablist', style: { '--i': tabIdx, '--n': TABS.length } }, div({ className: 'tab-ind' }), TABS.map((t) => button({ key: t[0], className: 'tab', role: 'tab', 'aria-selected': tab === t[0], onClick: () => goTab(t[0]) }, Ic({ semana: 'calendar', diario: 'book', alunos: 'users', recebimentos: 'wallet' }[t[0]], 17), span(null, t[1])))),
         div({ className: 'topbtns' }, button({ className: 'theme calbtn', onClick: () => setConta(true), 'aria-label': 'Minha conta', title: user.email }, span({ className: 'ac-i', 'aria-hidden': 'true' }, initials(user.name)), span({ className: 'ac-n' }, user.name.split(' ')[0])), h(ThemeToggle))),
+      store.loaded ? h(ClassroomReminders, { due: classroomDue(data.alunos, data.eventos, now), onDone: (x) => { const o = Object.assign({}, x.a, { classroomOk: (x.a.classroomOk || []).concat([x.id]).slice(-60) }); delete o.id; act(() => store.save('alunos', x.a.id, o), 'Marcado como cadastrado'); } }) : null,
       store.loaded ? h(Hero, { alunos: data.alunos, eventos: data.eventos, pagamentos: data.pagamentos, now, goTab }) : null,
       store.status === 'error' ? div({ className: 'banner bad', role: 'alert' }, span(null, 'Não consegui falar com o servidor. Suas últimas alterações podem não ter sido salvas.'), button({ className: 'btn small', onClick: store.reload }, 'Tentar de novo')) : null,
       store.legacy ? div({ className: 'banner' }, span(null, 'Encontrei ' + store.legacy.alunos.length + (store.legacy.alunos.length === 1 ? ' aluno salvo' : ' alunos salvos') + ' neste navegador. Quer trazer para a sua conta?'),

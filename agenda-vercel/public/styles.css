@@ -443,3 +443,13 @@ textarea.ctl { resize: vertical; min-height: 84px; }
   .auth { min-height: 0; }
   .auth-card { padding: 28px 20px; }
 }
+
+/* Classroom */
+a.btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.swrap { display: flex; flex-direction: column; gap: 8px; }
+.swrap .scard { flex: 1; }
+.cls-list { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.cls-list .banner { align-self: stretch; }
+.cls-b { background: var(--surface); border: 2px solid var(--ink); color: var(--fg); }
+.cls-act { display: flex; gap: 8px; flex-wrap: wrap; }
+@media (max-width: 640px) { .banner.cls-b { flex-wrap: wrap; } }
