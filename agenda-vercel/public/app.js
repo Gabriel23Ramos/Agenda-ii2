@@ -27,7 +27,7 @@
   const FOCOS = ['Conversação', 'Gramática', 'Vocabulário', 'Pronúncia', 'Listening', 'Leitura', 'Escrita', 'Business English', 'Viagem', 'Entrevista de emprego', 'IELTS', 'TOEFL', 'Cambridge (FCE/CAE)', 'Inglês para crianças'];
   const FORMAS = ['Pix', 'Dinheiro', 'Cartão', 'Transferência', 'Boleto'];
   const TABS = [['semana', 'Agenda'], ['diario', 'Diário'], ['alunos', 'Alunos'], ['recebimentos', 'Recebimentos']];
-  const ROW = 56;
+  const ROW = 80;
 
   const pad = (n) => String(n).padStart(2, '0');
   const fmt = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
@@ -554,9 +554,9 @@
           const d = data[active], cx = L + gw * active + gw / 2, tw = 150, tx = Math.max(L, Math.min(W - R - tw, cx - tw / 2));
           return g({ key: 'tip', style: { pointerEvents: 'none' } },
             rect({ x: tx, y: 2, width: tw, height: 44, rx: 8, fill: 'var(--ink)' }),
-            text({ x: tx + 10, y: 18, style: { fill: 'var(--ink-fg)', fontWeight: 700, fontSize: 11 } }, cap(MESES[d.mes]) + ' de ' + d.ano),
-            text({ x: tx + 10, y: 32, style: { fill: 'var(--ink-fg)', fontSize: 11 } }, 'Previsto ' + money.format(d.previsto)),
-            text({ x: tx + 10, y: 42, style: { fill: 'var(--ink-fg)', fontSize: 11, opacity: .8 } }, 'Recebido ' + money.format(d.recebido)));
+            text({ x: tx + 10, y: 18, style: { fill: 'var(--ink-fg)', fontWeight: 700, fontSize: 13 } }, cap(MESES[d.mes]) + ' de ' + d.ano),
+            text({ x: tx + 10, y: 32, style: { fill: 'var(--ink-fg)', fontSize: 13 } }, 'Previsto ' + money.format(d.previsto)),
+            text({ x: tx + 10, y: 42, style: { fill: 'var(--ink-fg)', fontSize: 13, opacity: .8 } }, 'Recebido ' + money.format(d.recebido)));
         })() : null),
       div({ className: 'legend' }, span(null, i_({ style: { background: 'var(--bar-prev)' } }), 'Previsto'), span(null, i_({ style: { background: 'var(--bar-rec)' } }), 'Recebido')));
   }
@@ -1124,7 +1124,7 @@
 
     return div({ className: 'app' },
       header({ className: 'bar' },
-        div({ className: 'brand' }, h('img', { className: 'brand-logo', src: '/logo.png', width: 350, height: 162, alt: 'Idioma Independente' })),
+        div({ className: 'brand' }, h('img', { className: 'brand-logo on-light', src: '/logo.png', width: 341, height: 155, alt: 'Idioma Independente' }), h('img', { className: 'brand-logo on-dark', src: '/logo-dark.png', width: 341, height: 155, alt: 'Idioma Independente' })),
         div({ className: 'tabs', role: 'tablist', style: { '--i': tabIdx, '--n': TABS.length } }, div({ className: 'tab-ind' }), TABS.map((t) => button({ key: t[0], className: 'tab', role: 'tab', 'aria-selected': tab === t[0], onClick: () => goTab(t[0]) }, Ic({ semana: 'calendar', diario: 'book', alunos: 'users', recebimentos: 'wallet' }[t[0]], 17), span(null, t[1])))),
         div({ className: 'topbtns' }, button({ className: 'theme calbtn', onClick: () => setConta(true), 'aria-label': 'Minha conta', title: user.email }, span({ className: 'ac-i', 'aria-hidden': 'true' }, initials(user.name)), span({ className: 'ac-n' }, user.name.split(' ')[0])), h(ThemeToggle))),
       store.loaded ? h(Hero, { alunos: data.alunos, eventos: data.eventos, pagamentos: data.pagamentos, now, goTab }) : null,
@@ -1166,7 +1166,7 @@
     };
     return div({ className: 'auth' },
       div({ className: 'auth-card' },
-        div({ className: 'brand', style: { marginBottom: '6px' } }, h('img', { className: 'brand-logo', src: '/logo.png', width: 350, height: 162, alt: 'Idioma Independente' })),
+        div({ className: 'brand', style: { marginBottom: '6px' } }, h('img', { className: 'brand-logo on-light', src: '/logo.png', width: 341, height: 155, alt: 'Idioma Independente' }), h('img', { className: 'brand-logo on-dark', src: '/logo-dark.png', width: 341, height: 155, alt: 'Idioma Independente' })),
         h1({ className: 'auth-h' }, reg ? 'Crie sua conta' : 'Bem-vindo de volta'),
         para({ className: 'note' }, reg ? 'Cada professor tem a sua própria agenda, alunos e recebimentos. Ninguém vê os dados dos outros.' : 'Entre para ver a agenda, os alunos e os recebimentos.'),
         h('form', { onSubmit: submit, className: 'auth-form' },
