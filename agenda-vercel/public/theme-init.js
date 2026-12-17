@@ -1,1 +1,2 @@
-try { var t = localStorage.getItem('agenda-tema'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+var t = 'light'; try { if (localStorage.getItem('agenda-tema') === 'dark') t = 'dark'; } catch (e) {}
+document.documentElement.setAttribute('data-theme', t);

@@ -1122,7 +1122,7 @@
       body = h(SemanaView, { key: 'sem', alunos: data.alunos, eventos: data.eventos, regs: regMap, registros: data.registros, now, onOpen: (l, d) => setSheet({ l, d }), onSlot, onMove });
     }
 
-    return div({ className: 'app' },
+    return div({ className: 'app t-' + tab },
       header({ className: 'bar' },
         div({ className: 'brand' }, h('img', { className: 'brand-logo on-light', src: '/logo.png', width: 341, height: 155, alt: 'Idioma Independente' }), h('img', { className: 'brand-logo on-dark', src: '/logo-dark.png', width: 341, height: 155, alt: 'Idioma Independente' })),
         div({ className: 'tabs', role: 'tablist', style: { '--i': tabIdx, '--n': TABS.length } }, div({ className: 'tab-ind' }), TABS.map((t) => button({ key: t[0], className: 'tab', role: 'tab', 'aria-selected': tab === t[0], onClick: () => goTab(t[0]) }, Ic({ semana: 'calendar', diario: 'book', alunos: 'users', recebimentos: 'wallet' }[t[0]], 17), span(null, t[1])))),
