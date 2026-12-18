@@ -4,7 +4,7 @@ const express = require('express');
 const { openDb } = require('./lib/db');
 const { hashPassword, verifyPassword, newToken, sha256, safeEqual } = require('./lib/crypto');
 
-const COLS = new Set(['alunos', 'eventos', 'pagamentos', 'registros']);
+const COLS = new Set(['alunos', 'eventos', 'pagamentos', 'registros', 'tarefas']);
 const ID_RE = /^[A-Za-z0-9_\-.:@+]{1,200}$/;
 const SESSION_MS = 30 * 24 * 3600 * 1000;
 const COOKIE = 'agenda_sid';
@@ -216,7 +216,7 @@ function createApp(opts = {}) {
     const etag = `"r${rev}"`;
     res.set('ETag', etag);
     if (req.get('if-none-match') === etag) return res.status(304).end();
-    const out = { alunos: [], eventos: [], pagamentos: [], registros: [] };
+    const out = { alunos: [], eventos: [], pagamentos: [], registros: [], tarefas: [] };
     for (const r of await db.all('SELECT col, id, data FROM docs WHERE user_id = ?', req.user.id)) {
       if (!out[r.col]) continue;
       try { out[r.col].push({ ...JSON.parse(r.data), id: r.id }); } catch (_) { /* ignora linha corrompida */ }
