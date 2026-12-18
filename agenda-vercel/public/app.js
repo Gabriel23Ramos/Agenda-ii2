@@ -9,7 +9,7 @@
     table = T('table'), thead = T('thead'), tbody = T('tbody'), tr = T('tr'), th = T('th'), td = T('td'),
     g = T('g'), dl = T('dl'), dt = T('dt'), dd = T('dd'), code = T('code'), em = T('em'), b = T('b'), small = T('small'), i_ = T('i');
 
-  const COLS = ['alunos', 'eventos', 'pagamentos', 'registros'];
+  const COLS = ['alunos', 'eventos', 'pagamentos', 'registros', 'tarefas'];
   const LS = 'agenda-de-alunos-v1';
   // Ícones Phosphor, peso bold (licença MIT)
   const ICONS = {"calendar":["M208,28H188V24a12,12,0,0,0-24,0v4H92V24a12,12,0,0,0-24,0v4H48A20,20,0,0,0,28,48V208a20,20,0,0,0,20,20H208a20,20,0,0,0,20-20V48A20,20,0,0,0,208,28ZM68,52a12,12,0,0,0,24,0h72a12,12,0,0,0,24,0h16V76H52V52ZM52,204V100H204V204Z"],"book":["M108,108a12,12,0,0,1,12-12h56a12,12,0,0,1,0,24H120A12,12,0,0,1,108,108Zm68,28H120a12,12,0,0,0,0,24h56a12,12,0,0,0,0-24Zm52-88V208a20,20,0,0,1-20,20H48a20,20,0,0,1-20-20V48A20,20,0,0,1,48,28H208A20,20,0,0,1,228,48ZM52,204H68V52H52ZM204,52H92V204H204Z"],"users":["M164.38,181.1a52,52,0,1,0-72.76,0,75.89,75.89,0,0,0-30,28.89,12,12,0,0,0,20.78,12,53,53,0,0,1,91.22,0,12,12,0,1,0,20.78-12A75.89,75.89,0,0,0,164.38,181.1ZM100,144a28,28,0,1,1,28,28A28,28,0,0,1,100,144Zm147.21,9.59a12,12,0,0,1-16.81-2.39c-8.33-11.09-19.85-19.59-29.33-21.64a12,12,0,0,1-1.82-22.91,20,20,0,1,0-24.78-28.3,12,12,0,1,1-21-11.6,44,44,0,1,1,73.28,48.35,92.18,92.18,0,0,1,22.85,21.69A12,12,0,0,1,247.21,153.59Zm-192.28-24c-9.48,2.05-21,10.55-29.33,21.65A12,12,0,0,1,6.41,136.79,92.37,92.37,0,0,1,29.26,115.1a44,44,0,1,1,73.28-48.35,12,12,0,1,1-21,11.6,20,20,0,1,0-24.78,28.3,12,12,0,0,1-1.82,22.91Z"],"wallet":["M196,136a16,16,0,1,1-16-16A16,16,0,0,1,196,136Zm40-36v80a32,32,0,0,1-32,32H60a32,32,0,0,1-32-32V60.92A32,32,0,0,1,60,28H192a12,12,0,0,1,0,24H60a8,8,0,0,0-8,8.26v.08A8.32,8.32,0,0,0,60.48,68H204A32,32,0,0,1,236,100Zm-24,0a8,8,0,0,0-8-8H60.48A33.72,33.72,0,0,1,52,90.92V180a8,8,0,0,0,8,8H204a8,8,0,0,0,8-8Z"],"left":["M168.49,199.51a12,12,0,0,1-17,17l-80-80a12,12,0,0,1,0-17l80-80a12,12,0,0,1,17,17L97,128Z"],"right":["M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"],"close":["M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"],"sun":["M116,36V20a12,12,0,0,1,24,0V36a12,12,0,0,1-24,0Zm80,92a68,68,0,1,1-68-68A68.07,68.07,0,0,1,196,128Zm-24,0a44,44,0,1,0-44,44A44.05,44.05,0,0,0,172,128ZM51.51,68.49a12,12,0,1,0,17-17l-12-12a12,12,0,0,0-17,17Zm0,119-12,12a12,12,0,0,0,17,17l12-12a12,12,0,1,0-17-17ZM196,72a12,12,0,0,0,8.49-3.51l12-12a12,12,0,0,0-17-17l-12,12A12,12,0,0,0,196,72Zm8.49,115.51a12,12,0,0,0-17,17l12,12a12,12,0,0,0,17-17ZM48,128a12,12,0,0,0-12-12H20a12,12,0,0,0,0,24H36A12,12,0,0,0,48,128Zm80,80a12,12,0,0,0-12,12v16a12,12,0,0,0,24,0V220A12,12,0,0,0,128,208Zm108-92H220a12,12,0,0,0,0,24h16a12,12,0,0,0,0-24Z"],"moon":["M236.37,139.4a12,12,0,0,0-12-3A84.07,84.07,0,0,1,119.6,31.59a12,12,0,0,0-15-15A108.86,108.86,0,0,0,49.69,55.07,108,108,0,0,0,136,228a107.09,107.09,0,0,0,64.93-21.69,108.86,108.86,0,0,0,38.44-54.94A12,12,0,0,0,236.37,139.4Zm-49.88,47.74A84,84,0,0,1,68.86,69.51,84.93,84.93,0,0,1,92.27,48.29Q92,52.13,92,56A108.12,108.12,0,0,0,200,164q3.87,0,7.71-.27A84.79,84.79,0,0,1,186.49,187.14Z"],"check":["M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"],"plus":["M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"]};
@@ -200,7 +200,7 @@
     }
     return j || {};
   }
-  const EMPTY = () => ({ alunos: [], eventos: [], pagamentos: [], registros: [] });
+  const EMPTY = () => ({ alunos: [], eventos: [], pagamentos: [], registros: [], tarefas: [] });
   const LEGACY_OFF = 'agenda-legacy-dispensado';
 
   function useStore(user) {
@@ -512,6 +512,47 @@
       due.map((x) => div({ key: x.a.id + x.id, className: 'banner cls-b' }, span(null, dueText(x)),
         div({ className: 'cls-act' }, classroomLink(x.a, 'btn small primary'), button({ className: 'btn small', onClick: () => p.onDone(x) }, 'Já cadastrei')))),
       perm === 'default' ? button({ className: 'btn small ghost', onClick: () => Notification.requestPermission().then(setPerm) }, 'Ativar avisos de aula neste aparelho') : null);
+  }
+
+  // próxima data de uma tarefa repetida (mensal respeita o fim do mês)
+  function nextDate(data, repete) {
+    const [y, m, d] = data.split('-').map(Number);
+    if (repete === 'semanal') return fmt(new Date(y, m - 1, d + 7));
+    return fmt(new Date(y, m, Math.min(d, new Date(y, m + 1, 0).getDate())));
+  }
+
+  function Tasks(p) {
+    const hoje = fmt(p.now);
+    const [titulo, setTitulo] = useState('');
+    const [data, setData] = useState(hoje);
+    const [hora, setHora] = useState('');
+    const [repete, setRepete] = useState('');
+    const [verFeitas, setVerFeitas] = useState(false);
+    const key = (t) => (t.data || '') + ' ' + (t.hora || '99');
+    const all = (p.tarefas || []).slice().sort((a, b) => key(a).localeCompare(key(b)));
+    const abertas = all.filter((t) => !t.feita), feitas = all.filter((t) => t.feita).reverse();
+    const add = () => {
+      if (!titulo.trim()) return;
+      p.onSave(uid(), { titulo: titulo.trim().slice(0, 200), data: data || hoje, hora, repete, feita: false });
+      setTitulo(''); setHora(''); setRepete('');
+    };
+    const quando = (t) => (t.data === hoje ? 'Hoje' : t.data.split('-').reverse().join('/')) + (t.hora ? ' às ' + t.hora : '') + (t.repete ? ' · ' + t.repete : '');
+    const item = (t) => h('li', { key: t.id, className: 'task' + (t.feita ? ' done' : !t.feita && t.data < hoje ? ' late' : '') },
+      button({ className: 'task-check', role: 'checkbox', 'aria-checked': !!t.feita, 'aria-label': 'Concluir ' + t.titulo, onClick: () => p.onToggle(t) }, t.feita ? Ic('check', 14) : null),
+      div({ className: 'task-main' }, span({ className: 'task-title' }, t.titulo), span({ className: 'task-when' }, quando(t))),
+      button({ className: 'task-del', 'aria-label': 'Apagar ' + t.titulo, onClick: () => p.onRemove(t) }, Ic('close', 16)));
+    return h('section', { className: 'tasks', 'aria-label': 'Tarefas' },
+      h('h2', null, 'Tarefas'),
+      h('form', { className: 'task-form', onSubmit: (e) => { e.preventDefault(); add(); } },
+        input({ className: 'ctl task-name', 'aria-label': 'Nova tarefa', placeholder: 'Adicionar tarefa', maxLength: 200, value: titulo, onChange: (e) => setTitulo(e.target.value) }),
+        input({ className: 'ctl', type: 'date', 'aria-label': 'Data', value: data, onChange: (e) => setData(e.target.value) }),
+        input({ className: 'ctl', type: 'time', 'aria-label': 'Horário (opcional)', value: hora, onChange: (e) => setHora(e.target.value) }),
+        h('select', { className: 'ctl', 'aria-label': 'Repetir', value: repete, onChange: (e) => setRepete(e.target.value) },
+          h('option', { value: '' }, 'Não repete'), h('option', { value: 'semanal' }, 'Toda semana'), h('option', { value: 'mensal' }, 'Todo mês')),
+        button({ className: 'btn primary', type: 'submit' }, 'Adicionar')),
+      abertas.length ? h('ul', null, abertas.map(item)) : div({ className: 'muted' }, 'Nenhuma tarefa pendente.'),
+      feitas.length ? button({ className: 'btn small ghost', onClick: () => setVerFeitas(!verFeitas) }, (verFeitas ? 'Ocultar' : 'Mostrar') + ' concluídas (' + feitas.length + ')') : null,
+      verFeitas ? h('ul', null, feitas.slice(0, 20).map(item)) : null);
   }
 
   function AlunosView(p) {
@@ -997,7 +1038,7 @@
   }
 
   /* ---------- Backup e transferência de dados ---------- */
-  const BK_COLS = ['alunos', 'eventos', 'pagamentos', 'registros'];
+  const BK_COLS = ['alunos', 'eventos', 'pagamentos', 'registros', 'tarefas'];
   function lerBackup(texto) {
     let j; try { j = JSON.parse(texto); } catch (e) { return { erro: 'Não consegui ler esse conteúdo. Cole o arquivo de backup inteiro, sem cortar nada.' }; }
     if (!j || typeof j !== 'object') return { erro: 'Esse conteúdo não parece um backup deste site.' };
@@ -1011,7 +1052,7 @@
     const [texto, setTexto] = useState('');
     const [busy, setBusy] = useState(false);
     const r = useMemo(() => texto.trim() ? lerBackup(texto) : null, [texto]);
-    const json = () => JSON.stringify({ versao: 1, exportadoEm: new Date().toISOString(), alunos: p.data.alunos, eventos: p.data.eventos, pagamentos: p.data.pagamentos, registros: p.data.registros }, null, 2);
+    const json = () => JSON.stringify({ versao: 1, exportadoEm: new Date().toISOString(), alunos: p.data.alunos, eventos: p.data.eventos, pagamentos: p.data.pagamentos, registros: p.data.registros, tarefas: p.data.tarefas }, null, 2);
     const baixar = async () => {
       const name = 'agenda-alunos-backup-' + fmt(new Date()) + '.json', conteudo = json();
       try {
@@ -1168,7 +1209,19 @@
     } else if (tab === 'recebimentos') {
       body = h(RecebimentosView, { key: 'rec', alunos: data.alunos, eventos: data.eventos, pagamentos: data.pagamentos, now, onOpen: setEditing, onTogglePago: togglePago });
     } else {
-      body = h(SemanaView, { key: 'sem', alunos: data.alunos, eventos: data.eventos, regs: regMap, registros: data.registros, now, onOpen: (l, d) => setSheet({ l, d }), onSlot, onMove });
+      body = div({ key: 'sem', className: 'agenda-wrap' }, h(SemanaView, { alunos: data.alunos, eventos: data.eventos, regs: regMap, registros: data.registros, now, onOpen: (l, d) => setSheet({ l, d }), onSlot, onMove }),
+        h(Tasks, { tarefas: data.tarefas, now,
+          onSave: (id, t) => act(() => store.save('tarefas', id, t), 'Tarefa adicionada'),
+          onRemove: (t) => act(() => store.remove('tarefas', t.id), 'Tarefa apagada'),
+          onToggle: (t) => act(() => {
+            const o = Object.assign({}, t, { feita: !t.feita }); delete o.id;
+            const ps = [store.save('tarefas', t.id, o)];
+            if (o.feita && t.repete) {
+              const base = t.base || t.id, prox = nextDate(t.data, t.repete), nid = base + '_' + prox;
+              if (!(data.tarefas || []).some((x) => x.id === nid)) ps.push(store.save('tarefas', nid, Object.assign({}, o, { base, data: prox, feita: false })));
+            }
+            return Promise.all(ps);
+          }, t.feita ? 'Tarefa reaberta' : 'Tarefa concluída') }));
     }
 
     return div({ className: 'app t-' + tab },
